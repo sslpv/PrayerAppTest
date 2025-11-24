@@ -1,0 +1,137 @@
+{% extends 'base.html.twig' %} {% block title %}Habitudes - PrayerApp{%
+endblock %} {% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-habit.css') }}">
+{% endblock %} {% block body %}
+<div class="habit-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">⭐</span>
+                Bonnes Habitudes
+            </h1>
+            <p class="page-subtitle">
+                Suivez vos pratiques spirituelles quotidiennes
+            </p>
+        </div>
+
+        {# Progression du jour #}
+        <div class="today-progress">
+            <div class="progress-card">
+                <h2 class="section-title">Aujourd'hui</h2>
+                <div class="progress-display">
+                    <span class="progress-count" id="completedCount">{{
+                        todayHabit.completedCount
+                    }}</span>
+                    <span class="progress-total">/ 8</span>
+                </div>
+                <div class="progress-bar large">
+                    <div
+                        class="progress-fill"
+                        id="progressBar"
+                        style="width: {{ todayHabit.completionPercentage }}%"
+                        role="progressbar"
+                        aria-valuenow="{{ todayHabit.completionPercentage }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    ></div>
+                </div>
+                <p class="progress-text">
+                    {{ todayHabit.completionPercentage|number_format(0) }}%
+                    accompli
+                </p>
+            </div>
+        </div>
+
+        {# Liste des habitudes #}
+        <div class="habits-list">
+            {% set habits = [ {name: 'prayerOnTime', label: 'Prière à l\'heure',
+            icon: '⏰', done: todayHabit.prayerOnTime}, {name: 'quranReading',
+            label: 'Lecture du Coran', icon: '📖', done:
+            todayHabit.quranReading}, {name: 'charity', label: 'Sadaqah /
+            Charité', icon: '💝', done: todayHabit.charity}, {name: 'goodDeed',
+            label: 'Bonne action', icon: '✨', done: todayHabit.goodDeed},
+            {name: 'dhikrAfterPrayer', label: 'Dhikr après la prière', icon:
+            '📿', done: todayHabit.dhikrAfterPrayer}, {name: 'nightPrayer',
+            label: 'Prière de nuit (Tahajjud)', icon: '🌙', done:
+            todayHabit.nightPrayer}, {name: 'duhaaPrayer', label: 'Prière Duha',
+            icon: '🌅', done: todayHabit.duhaaPrayer}, {name: 'sunnahFasting',
+            label: 'Jeûne surérogatoire', icon: '🌟', done:
+            todayHabit.sunnahFasting} ] %} {% for habit in habits %}
+            <div
+                class="habit-item {% if habit.done %}completed{% endif %}"
+                data-habit="{{ habit.name }}"
+            >
+                <button
+                    class="habit-toggle"
+                    onclick="toggleHabit('{{ habit.name }}')"
+                    aria-pressed="{{ habit.done ? 'true' : 'false' }}"
+                    aria-label="Marquer {{
+                        habit.label
+                    }} comme {% if habit.done %}non {% endif %}accomplie"
+                >
+                    <span class="habit-icon" aria-hidden="true">{{
+                        habit.icon
+                    }}</span>
+                    <span class="habit-check" aria-hidden="true">
+                        {% if habit.done %}✓{% else %}○{% endif %}
+                    </span>
+                </button>
+                <span class="habit-label">{{ habit.label }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        {# Statistiques #}
+        <div class="stats-section">
+            <h2 class="section-title">Statistiques (30 jours)</h2>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">✓</span>
+                    <span class="stat-value">{{ stats.completed }}</span>
+                    <span class="stat-label">Habitudes accomplies</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">📊</span>
+                    <span class="stat-value"
+                        >{{ stats.percentage|number_format(1) }}%</span
+                    >
+                    <span class="stat-label">Taux de réussite</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function toggleHabit(habitName) {
+        try {
+            const response = await fetch(`/habit/toggle/${habitName}`, {
+                method: "POST",
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                const item = document.querySelector(
+                    `[data-habit="${habitName}"]`
+                );
+                const button = item.querySelector(".habit-toggle");
+                const check = item.querySelector(".habit-check");
+
+                item.classList.toggle("completed");
+                button.setAttribute("aria-pressed", data.newState);
+                check.textContent = data.newState ? "✓" : "○";
+
+                document.getElementById("completedCount").textContent =
+                    data.completedCount;
+
+                const progressBar = document.getElementById("progressBar");
+                progressBar.style.width = data.percentage + "%";
+                progressBar.setAttribute("aria-valuenow", data.percentage);
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+        }
+    }
+</script>
+{% endblock %}

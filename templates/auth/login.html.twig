@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %} {% block title %}Connexion - PrayerApp{% endblock
+%} {% block body %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon" aria-hidden="true">🕌</div>
+            <h1 class="auth-title">Connexion</h1>
+            <p class="auth-subtitle">Bienvenue dans votre espace spirituel</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-error" role="alert">
+            <span class="alert-icon" aria-hidden="true">✗</span>
+            <span
+                class="alert-message"
+                >{{ error.messageKey|trans(error.messageData, 'security') }}</span
+            >
+        </div>
+        {% endif %}
+
+        <form method="post" class="auth-form" novalidate>
+            <div class="form-group">
+                <label for="email" class="form-label">Adresse email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-input"
+                    value="{{ last_username }}"
+                    required
+                    autocomplete="email"
+                    autofocus
+                    placeholder="votre@email.com"
+                    aria-describedby="email-help"
+                />
+                <small id="email-help" class="form-help">
+                    Entrez l'email utilisé lors de votre inscription
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-input"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Votre mot de passe"
+                    aria-describedby="password-help"
+                />
+                <small id="password-help" class="form-help">
+                    Minimum 6 caractères
+                </small>
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                value="{{ csrf_token('authenticate') }}"
+            />
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span aria-hidden="true">🔓</span>
+                Se connecter
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p class="auth-link">
+                Pas encore de compte ?
+                <a href="{{ path('app_register') }}" class="link-primary">
+                    Créer un compte
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

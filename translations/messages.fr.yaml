@@ -1,0 +1,225 @@
+# ═══════════════════════════════════════════════════════════
+# TRADUCTIONS FRANÇAISES - PrayerApp
+# ═══════════════════════════════════════════════════════════
+
+# NAVIGATION
+nav:
+  home: "Accueil"
+  prayers: "Prières"
+  missed: "Rattrapage"
+  quran: "Coran"
+  dhikr: "Dhikr"
+  habits: "Habitudes"
+  calendar: "Agenda"
+  logout: "Déconnexion"
+  greeting: "Bonjour"
+
+# PRIÈRES
+prayer:
+  title: "Suivi des Prières"
+  subtitle: "Marquez vos prières quotidiennes"
+  today: "Aujourd'hui"
+  fajr: "Fajr"
+  dhuhr: "Dhuhr"
+  asr: "Asr"
+  maghrib: "Maghrib"
+  isha: "Isha"
+  time:
+    fajr: "Aube"
+    dhuhr: "Midi"
+    asr: "Après-midi"
+    maghrib: "Coucher du soleil"
+    isha: "Nuit"
+  stats:
+    title: "Statistiques (30 derniers jours)"
+    completed: "Prières accomplies"
+    rate: "Taux de réussite"
+    total: "Total possible"
+  history:
+    title: "Historique récent"
+  summary: "prière(s) sur 5 accomplies"
+  aria:
+    mark: "Marquer {{prayer}} comme"
+    done: "accomplie"
+    undone: "non accomplie"
+
+# RATTRAPAGE
+missed:
+  title: "Rattrapage (Qada)"
+  subtitle: "Gérez vos prières à rattraper"
+  total: "Total à rattraper"
+  message:
+    zero: "Alhamdulillah ! Aucune prière à rattraper"
+    some: "Courage ! Chaque prière rattrapée est une victoire"
+  counter: "à rattraper"
+  add: "Ajouter"
+  complete: "Rattrapée"
+  bulk:
+    add: "Ajouter en masse"
+    complete: "Rattraper en masse"
+  encouragement:
+    title: "💚 Rappel spirituel"
+    hadith: "« Les actes ne valent que par les intentions. »"
+    source: "(Hadith Sahih al-Bukhari)"
+    message: "Prenez le temps de rattraper vos prières manquées. Commencez progressivement, Allah facilite à celui qui persévère."
+  modal:
+    add_title: "Ajouter des prières {{prayer}} manquées"
+    complete_title: "Rattraper des prières {{prayer}}"
+    quantity: "Nombre de prières"
+    help: "Entrez le nombre de prières à"
+    cancel: "Annuler"
+    confirm_add: "Ajouter"
+    confirm_complete: "Marquer comme rattrapées"
+
+# CORAN
+quran:
+  title: "Suivi Lecture Coran"
+  subtitle: "Suivez votre progression dans la lecture"
+  position:
+    title: "Où j'en suis"
+    page: "Page"
+    of: "sur"
+  today:
+    title: "Lecture du jour"
+    pages: "Pages lues"
+    goal: "Objectif quotidien"
+    remaining: "Pages restantes"
+  stats:
+    title: "Ce mois-ci"
+    total: "Total pages lues"
+    average: "Moyenne par jour"
+    longest: "Plus longue session"
+  history:
+    title: "Historique"
+    completed: "Complété"
+    pages: "pages"
+    position: "jusqu'à la page"
+  actions:
+    mark: "Marquer lecture du jour"
+    customize: "Personnaliser"
+  modal:
+    title: "Personnaliser mon suivi"
+    pages_read: "Pages totales lues"
+    pages_help: "0 à 604"
+    current_page: "Page actuelle"
+    current_help: "1 à 604"
+    goal: "Objectif quotidien"
+    goal_help: "1 à 50 pages par jour"
+    cancel: "Annuler"
+    save: "Enregistrer"
+
+# DHIKR
+dhikr:
+  title: "Compteur Dhikr"
+  subtitle: "Comptez vos invocations quotidiennes"
+  count: "comptés"
+  goal: "sur {{target}}"
+  completed: "Objectif atteint !"
+  increment: "+1"
+  increment_10: "+10"
+  reset: "Réinitialiser"
+  stats:
+    title: "Statistiques"
+    today: "Aujourd'hui"
+    week: "Cette semaine"
+    month: "Ce mois-ci"
+  types:
+    subhanallah: "Subhan'Allah"
+    alhamdulillah: "Alhamdulillah"
+    allahuakbar: "Allahu Akbar"
+    astaghfirullah: "Astaghfirullah"
+    laилаhaillallah: "La ilaha illa Allah"
+    custom: "Personnalisé"
+
+# HABITUDES
+habit:
+  title: "Mes Habitudes"
+  subtitle: "Suivez vos pratiques quotidiennes"
+  progress:
+    title: "Aujourd'hui"
+    completed: "accomplie(s)"
+    total: "sur {{total}}"
+  list:
+    title: "Liste des habitudes"
+  stats:
+    title: "Statistiques"
+    streak: "Série en cours"
+    days: "jours"
+    total: "Total ce mois"
+    rate: "Taux de réussite"
+  default:
+    prayer_time: "Prier à l'heure"
+    quran: "Lire le Coran"
+    dhikr: "Faire du dhikr"
+    charity: "Acte de charité"
+    dua: "Faire des invocations"
+    learn: "Apprendre"
+    help: "Aider quelqu'un"
+    family: "Temps en famille"
+
+# CALENDRIER
+calendar:
+  title: "Calendrier Islamique"
+  subtitle: "Événements et dates importantes"
+  today:
+    title: "Aujourd'hui"
+  upcoming:
+    title: "À venir"
+  types:
+    ramadan: "Ramadan"
+    eid: "Aïd"
+    friday: "Vendredi"
+    special: "Spécial"
+  countdown: "dans {{days}} jours"
+
+# DASHBOARD
+dashboard:
+  title: "Tableau de Bord"
+  subtitle: "Vue d'ensemble de votre pratique"
+  today_prayers:
+    title: "Prières d'aujourd'hui"
+    completed: "complété"
+  quick_actions:
+    title: "Actions rapides"
+    prayer: "Marquer une prière"
+    quran: "Lire le Coran"
+    dhikr: "Compter dhikr"
+    habit: "Cocher habitude"
+  stats:
+    title: "Statistiques hebdomadaires"
+    prayers: "Prières"
+    quran_pages: "Pages Coran"
+    dhikr: "Dhikr"
+    habits: "Habitudes"
+  upcoming:
+    title: "Prochains événements"
+
+# GÉNÉRAL
+general:
+  welcome: "Bienvenue"
+  loading: "Chargement..."
+  save: "Enregistrer"
+  cancel: "Annuler"
+  close: "Fermer"
+  delete: "Supprimer"
+  edit: "Modifier"
+  add: "Ajouter"
+  search: "Rechercher"
+  filter: "Filtrer"
+  date: "Date"
+  time: "Heure"
+  status: "Statut"
+  actions: "Actions"
+  
+# FOOTER
+footer:
+  copyright: "© {{year}} PrayerApp - Votre compagnon spirituel"
+  message: "Qu'Allah accepte vos prières et vos bonnes actions"
+
+# MESSAGES
+message:
+  success: "Opération réussie"
+  error: "Une erreur s'est produite"
+  saved: "Enregistré avec succès"
+  deleted: "Supprimé avec succès"
+  updated: "Mis à jour avec succès"

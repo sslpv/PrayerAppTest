@@ -1,0 +1,148 @@
+{% extends 'base.html.twig' %} {% block title %}Dhikr - PrayerApp{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-dhikr.css') }}">
+{% endblock %}
+{% block body %}
+<div class="dhikr-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">📿</span>
+                Compteur de Dhikr
+            </h1>
+            <p class="page-subtitle">Comptez vos invocations quotidiennes</p>
+        </div>
+
+        <div class="dhikr-grid">
+            {% for key, data in dhikrData %} {% set info = data.info %} {% set
+            dhikr = data.dhikr %} {% set count = dhikr ? dhikr.count : 0 %} {%
+            set goal = dhikr ? dhikr.dailyGoal : info.goal %} {% set percentage
+            = goal > 0 ? (count / goal * 100) : 0 %}
+
+            <div class="dhikr-card" data-type="{{ key }}">
+                <div class="dhikr-header">
+                    <h2 class="dhikr-name">{{ info.name }}</h2>
+                    <p class="dhikr-arabic">{{ info.arabic }}</p>
+                    <p class="dhikr-translation">{{ info.translation }}</p>
+                </div>
+
+                <div class="dhikr-counter">
+                    <div class="counter-display">
+                        <span class="counter-value" id="count-{{ key }}">{{
+                            count
+                        }}</span>
+                        <span class="counter-goal">/ {{ goal }}</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            id="progress-{{ key }}"
+                            style="width: {{ percentage }}%"
+                            role="progressbar"
+                            aria-valuenow="{{ percentage }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="dhikr-actions">
+                    <button
+                        class="btn btn-lg btn-primary btn-increment"
+                        onclick="incrementDhikr('{{ key }}', 1)"
+                        aria-label="Incrémenter {{ info.name }}"
+                    >
+                        <span class="btn-icon" aria-hidden="true">+1</span>
+                    </button>
+                    <button
+                        class="btn btn-sm btn-secondary"
+                        onclick="incrementDhikr('{{ key }}', 10)"
+                    >
+                        +10
+                    </button>
+                    <button
+                        class="btn btn-sm btn-danger"
+                        onclick="resetDhikr('{{ key }}')"
+                        aria-label="Réinitialiser {{ info.name }}"
+                    >
+                        Reset
+                    </button>
+                </div>
+
+                {% if percentage >= 100 %}
+                <div class="goal-achieved">
+                    <span aria-hidden="true">✓</span> Objectif atteint !
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="dhikr-stats">
+            <div class="stat-card">
+                <span class="stat-icon" aria-hidden="true">📊</span>
+                <span class="stat-value">{{ totalThisMonth }}</span>
+                <span class="stat-label">Dhikr ce mois-ci</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function incrementDhikr(type, amount) {
+        try {
+            const response = await fetch(`/dhikr/increment/${type}`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: `amount=${amount}`,
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById(`count-${type}`).textContent =
+                    data.newCount;
+
+                const progressBar = document.getElementById(`progress-${type}`);
+                progressBar.style.width = data.progressPercentage + "%";
+                progressBar.setAttribute(
+                    "aria-valuenow",
+                    data.progressPercentage
+                );
+
+                // Animer l'incrémentation
+                const card = document.querySelector(`[data-type="${type}"]`);
+                card.classList.add("pulse");
+                setTimeout(() => card.classList.remove("pulse"), 300);
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+        }
+    }
+
+    async function resetDhikr(type) {
+        if (!confirm("Êtes-vous sûr de vouloir réinitialiser ce compteur ?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/dhikr/reset/${type}`, {
+                method: "POST",
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById(`count-${type}`).textContent = "0";
+                const progressBar = document.getElementById(`progress-${type}`);
+                progressBar.style.width = "0%";
+                progressBar.setAttribute("aria-valuenow", "0");
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+        }
+    }
+</script>
+{% endblock %}

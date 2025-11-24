@@ -1,0 +1,294 @@
+{% extends 'base.html.twig' %} {% block title %}Lecture du Coran - PrayerApp{%
+endblock %} {% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-quran.css') }}">
+{% endblock %} {% block body %}
+<div class="quran-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">📖</span>
+                Lecture du Coran
+            </h1>
+            <p class="page-subtitle">
+                Suivez votre progression dans la lecture du Livre Sacré
+            </p>
+        </div>
+
+        {# Progression actuelle #}
+        <div class="current-position-section">
+            <div class="position-card">
+                <h2 class="section-title">Ma position actuelle</h2>
+                {% if currentPosition %}
+                <div class="position-display">
+                    <div class="position-value">
+                        <span class="big-number">{{
+                            currentPosition.currentPage
+                        }}</span>
+                        <span class="position-label">/ 604 pages</span>
+                    </div>
+                    <div class="progress-bar large">
+                        <div
+                            class="progress-fill"
+                            style="width: {{
+                                currentPosition.totalProgressPercentage
+                            }}%"
+                            role="progressbar"
+                            aria-valuenow="{{
+                                currentPosition.totalProgressPercentage
+                            }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                        ></div>
+                    </div>
+                    <p class="progress-text">
+                        {{ currentPosition.totalProgressPercentage|number_format(1)
+                        }}% du Coran parcouru
+                    </p>
+                </div>
+                {% else %}
+                <p class="empty-state">
+                    Commencez votre lecture pour suivre votre progression
+                </p>
+                {% endif %}
+            </div>
+        </div>
+
+        {# Lecture d'aujourd'hui #}
+        <div class="today-reading-section">
+            <h2 class="section-title">Aujourd'hui</h2>
+            <div class="reading-card">
+                <div class="reading-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon" aria-hidden="true">📄</span>
+                        <span class="stat-value" id="pagesRead">{{
+                            todayProgress.pagesRead
+                        }}</span>
+                        <span class="stat-label">Pages lues</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon" aria-hidden="true">🎯</span>
+                        <span class="stat-value">{{
+                            todayProgress.dailyGoal
+                        }}</span>
+                        <span class="stat-label">Objectif quotidien</span>
+                    </div>
+                    <div
+                        class="stat-item {% if todayProgress.isGoalAchieved %}achieved{% endif %}"
+                    >
+                        <span class="stat-icon" aria-hidden="true"
+                            >{% if todayProgress.isGoalAchieved %}✓{% else %}○{%
+                            endif %}</span
+                        >
+                        <span class="stat-value"
+                            >{{ todayProgress.progressPercentage|number_format(0)
+                            }}%</span
+                        >
+                        <span class="stat-label">Progression</span>
+                    </div>
+                </div>
+
+                <div class="reading-actions">
+                    <button class="btn btn-primary" onclick="addPages(1)">
+                        <span aria-hidden="true">+1</span> Page
+                    </button>
+                    <button class="btn btn-primary" onclick="addPages(2)">
+                        <span aria-hidden="true">+2</span> Pages
+                    </button>
+                    <button class="btn btn-primary" onclick="addPages(5)">
+                        <span aria-hidden="true">+5</span> Pages
+                    </button>
+                    <button
+                        class="btn btn-secondary"
+                        onclick="showCustomModal()"
+                    >
+                        Personnaliser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {# Statistiques du mois #}
+        <div class="stats-section">
+            <h2 class="section-title">Ce mois-ci</h2>
+            <div class="stats-card">
+                <div class="stat-highlight">
+                    <span class="stat-icon" aria-hidden="true">📚</span>
+                    <div class="stat-content">
+                        <span class="stat-value">{{
+                            totalPagesThisMonth
+                        }}</span>
+                        <span class="stat-label">Pages lues au total</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Historique #}
+        <div class="history-section">
+            <h2 class="section-title">Historique récent</h2>
+            <div class="history-list">
+                {% for progress in recentProgress %}
+                <div class="history-item">
+                    <div class="history-date">
+                        <span
+                            class="date-day"
+                            >{{ progress.date|date('d') }}</span
+                        >
+                        <span
+                            class="date-month"
+                            >{{ progress.date|date('M') }}</span
+                        >
+                    </div>
+                    <div class="history-content">
+                        <p class="history-pages">
+                            <strong>{{ progress.pagesRead }}</strong> page{% if
+                            progress.pagesRead > 1 %}s{% endif %}
+                        </p>
+                        {% if progress.currentPage %}
+                        <p class="history-position">
+                            Page {{ progress.currentPage }}
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div class="history-status">
+                        {% if progress.isGoalAchieved %}
+                        <span class="badge badge-success"
+                            >Objectif atteint</span
+                        >
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Modal de personnalisation #}
+<div class="modal" id="customModal" role="dialog" aria-hidden="true">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title">Mettre à jour ma lecture</h2>
+            <button
+                class="modal-close"
+                onclick="closeCustomModal()"
+                aria-label="Fermer"
+            >
+                <span aria-hidden="true">×</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="pagesReadInput" class="form-label"
+                    >Pages lues aujourd'hui :</label
+                >
+                <input
+                    type="number"
+                    id="pagesReadInput"
+                    class="form-input"
+                    min="0"
+                    max="604"
+                    value="{{ todayProgress.pagesRead }}"
+                />
+            </div>
+            <div class="form-group">
+                <label for="currentPageInput" class="form-label"
+                    >Page actuelle (1-604) :</label
+                >
+                <input
+                    type="number"
+                    id="currentPageInput"
+                    class="form-input"
+                    min="1"
+                    max="604"
+                    value="{{
+                        currentPosition ? currentPosition.currentPage : ''
+                    }}"
+                    placeholder="Ex: 150"
+                />
+            </div>
+            <div class="form-group">
+                <label for="dailyGoalInput" class="form-label"
+                    >Objectif quotidien :</label
+                >
+                <input
+                    type="number"
+                    id="dailyGoalInput"
+                    class="form-input"
+                    min="1"
+                    max="50"
+                    value="{{ todayProgress.dailyGoal }}"
+                />
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeCustomModal()">
+                Annuler
+            </button>
+            <button class="btn btn-primary" onclick="updateProgress()">
+                Enregistrer
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function addPages(amount) {
+        try {
+            const response = await fetch("/quran/add-pages", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: `pages=${amount}`,
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                document.getElementById("pagesRead").textContent =
+                    data.pagesRead;
+                location.reload(); // Recharger pour mettre à jour toutes les stats
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+        }
+    }
+
+    function showCustomModal() {
+        const modal = document.getElementById("customModal");
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCustomModal() {
+        const modal = document.getElementById("customModal");
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    async function updateProgress() {
+        const pagesRead = document.getElementById("pagesReadInput").value;
+        const currentPage = document.getElementById("currentPageInput").value;
+        const dailyGoal = document.getElementById("dailyGoalInput").value;
+
+        try {
+            const response = await fetch("/quran/update", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: `pagesRead=${pagesRead}&currentPage=${currentPage}&dailyGoal=${dailyGoal}`,
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                closeCustomModal();
+                location.reload();
+            }
+        } catch (error) {
+            console.error("Erreur:", error);
+        }
+    }
+</script>
+{% endblock %}

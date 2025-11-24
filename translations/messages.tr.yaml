@@ -1,0 +1,225 @@
+# ═══════════════════════════════════════════════════════════
+# TÜRKÇE ÇEVİRİLER - PrayerApp
+# ═══════════════════════════════════════════════════════════
+
+# NAVİGASYON
+nav:
+  home: "Ana Sayfa"
+  prayers: "Namazlar"
+  missed: "Kaza"
+  quran: "Kuran"
+  dhikr: "Zikirler"
+  habits: "Alışkanlıklar"
+  calendar: "Takvim"
+  logout: "Çıkış"
+  greeting: "Merhaba"
+
+# NAMAZLAR
+prayer:
+  title: "Namaz Takibi"
+  subtitle: "Günlük namazlarınızı işaretleyin"
+  today: "Bugün"
+  fajr: "Sabah"
+  dhuhr: "Öğle"
+  asr: "İkindi"
+  maghrib: "Akşam"
+  isha: "Yatsı"
+  time:
+    fajr: "Şafak"
+    dhuhr: "Öğlen"
+    asr: "Öğleden sonra"
+    maghrib: "Gün batımı"
+    isha: "Gece"
+  stats:
+    title: "İstatistikler (Son 30 gün)"
+    completed: "Kılınan namazlar"
+    rate: "Başarı oranı"
+    total: "Toplam"
+  history:
+    title: "Son kayıtlar"
+  summary: "namaz / 5 kılındı"
+  aria:
+    mark: "{{prayer}} namazını işaretle"
+    done: "kılındı"
+    undone: "kılınmadı"
+
+# KAZA
+missed:
+  title: "Kaza Namazları"
+  subtitle: "Kaza namazlarınızı yönetin"
+  total: "Toplam kaza"
+  message:
+    zero: "Elhamdülillah! Kaza namazınız yok"
+    some: "Sabırlı ol! Kılınan her kaza bir zaferdir"
+  counter: "kaza var"
+  add: "Ekle"
+  complete: "Kılındı"
+  bulk:
+    add: "Toplu ekle"
+    complete: "Toplu kıl"
+  encouragement:
+    title: "💚 Manevi Hatırlatma"
+    hadith: "« Ameller niyetlere göredir. »"
+    source: "(Hadis - Sahih al-Bukhari)"
+    message: "Kaza namazlarınızı kılmak için zaman ayırın. Yavaş yavaş başlayın, Allah sebat edene kolaylık verir."
+  modal:
+    add_title: "{{prayer}} kaza namazı ekle"
+    complete_title: "{{prayer}} kaza namazı kıl"
+    quantity: "Namaz sayısı"
+    help: "Kaç namaz"
+    cancel: "İptal"
+    confirm_add: "Ekle"
+    confirm_complete: "Kılındı olarak işaretle"
+
+# KURAN
+quran:
+  title: "Kuran Okuma Takibi"
+  subtitle: "Okuma ilerlemenizi takip edin"
+  position:
+    title: "Kaldığım yer"
+    page: "Sayfa"
+    of: "/"
+  today:
+    title: "Bugünkü okuma"
+    pages: "Okunan sayfalar"
+    goal: "Günlük hedef"
+    remaining: "Kalan sayfa"
+  stats:
+    title: "Bu ay"
+    total: "Toplam okunan"
+    average: "Günlük ortalama"
+    longest: "En uzun oturum"
+  history:
+    title: "Geçmiş"
+    completed: "Tamamlandı"
+    pages: "sayfa"
+    position: "sayfasına kadar"
+  actions:
+    mark: "Bugünkü okumayı işaretle"
+    customize: "Özelleştir"
+  modal:
+    title: "Takibimi özelleştir"
+    pages_read: "Toplam okunan sayfa"
+    pages_help: "0 - 604"
+    current_page: "Şu anki sayfa"
+    current_help: "1 - 604"
+    goal: "Günlük hedef"
+    goal_help: "Günde 1-50 sayfa"
+    cancel: "İptal"
+    save: "Kaydet"
+
+# ZİKİR
+dhikr:
+  title: "Zikir Sayacı"
+  subtitle: "Günlük zikirlerinizi sayın"
+  count: "sayıldı"
+  goal: "/ {{target}}"
+  completed: "Hedefe ulaşıldı!"
+  increment: "+1"
+  increment_10: "+10"
+  reset: "Sıfırla"
+  stats:
+    title: "İstatistikler"
+    today: "Bugün"
+    week: "Bu hafta"
+    month: "Bu ay"
+  types:
+    subhanallah: "Sübhanallah"
+    alhamdulillah: "Elhamdülillah"
+    allahuakbar: "Allahu Ekber"
+    astaghfirullah: "Estağfirullah"
+    laилаhaillallah: "La ilahe illallah"
+    custom: "Özel"
+
+# ALIŞKANLIKLAR
+habit:
+  title: "Alışkanlıklarım"
+  subtitle: "Günlük pratiklerinizi takip edin"
+  progress:
+    title: "Bugün"
+    completed: "tamamlandı"
+    total: "/ {{total}}"
+  list:
+    title: "Alışkanlık listesi"
+  stats:
+    title: "İstatistikler"
+    streak: "Seri"
+    days: "gün"
+    total: "Bu ay toplam"
+    rate: "Başarı oranı"
+  default:
+    prayer_time: "Vaktinde namaz"
+    quran: "Kuran oku"
+    dhikr: "Zikir yap"
+    charity: "Sadaka ver"
+    dua: "Dua et"
+    learn: "Öğren"
+    help: "Birine yardım et"
+    family: "Aile zamanı"
+
+# TAKVİM
+calendar:
+  title: "İslami Takvim"
+  subtitle: "Önemli etkinlikler ve tarihler"
+  today:
+    title: "Bugün"
+  upcoming:
+    title: "Yaklaşan"
+  types:
+    ramadan: "Ramazan"
+    eid: "Bayram"
+    friday: "Cuma"
+    special: "Özel"
+  countdown: "{{days}} gün içinde"
+
+# GÖSTERGE PANELİ
+dashboard:
+  title: "Gösterge Paneli"
+  subtitle: "Pratiklerinize genel bakış"
+  today_prayers:
+    title: "Bugünkü namazlar"
+    completed: "tamamlandı"
+  quick_actions:
+    title: "Hızlı işlemler"
+    prayer: "Namaz işaretle"
+    quran: "Kuran oku"
+    dhikr: "Zikir say"
+    habit: "Alışkanlık işaretle"
+  stats:
+    title: "Haftalık istatistikler"
+    prayers: "Namazlar"
+    quran_pages: "Kuran sayfaları"
+    dhikr: "Zikirler"
+    habits: "Alışkanlıklar"
+  upcoming:
+    title: "Yaklaşan etkinlikler"
+
+# GENEL
+general:
+  welcome: "Hoş geldiniz"
+  loading: "Yükleniyor..."
+  save: "Kaydet"
+  cancel: "İptal"
+  close: "Kapat"
+  delete: "Sil"
+  edit: "Düzenle"
+  add: "Ekle"
+  search: "Ara"
+  filter: "Filtrele"
+  date: "Tarih"
+  time: "Saat"
+  status: "Durum"
+  actions: "İşlemler"
+  
+# FOOTER
+footer:
+  copyright: "© {{year}} PrayerApp - Manevi yoldaşınız"
+  message: "Allah namazlarınızı ve iyi amellerinizi kabul etsin"
+
+# MESAJLAR
+message:
+  success: "İşlem başarılı"
+  error: "Bir hata oluştu"
+  saved: "Başarıyla kaydedildi"
+  deleted: "Başarıyla silindi"
+  updated: "Başarıyla güncellendi"

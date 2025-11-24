@@ -1,0 +1,397 @@
+/**
+ * ═══════════════════════════════════════════════════════════
+ * PAGE HABITUDES - Design Inspiration Checklist Moderne
+ * Ambiance : Motivante, progressive, satisfaisante
+ * Couleurs : Emerald + Cyan + Neutral
+ * ═══════════════════════════════════════════════════════════
+ */
+
+.habit-page {
+    background: linear-gradient(135deg, #ecfdf5 0%, #cffafe 50%, #f8fafc 100%);
+    min-height: calc(100vh - 73px);
+    padding: var(--space-6) 0;
+}
+
+.habit-page .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+/* ────────────────────────────────────────
+   HEADER AVEC MOTIVATION
+   ──────────────────────────────────────── */
+.habit-page .page-header {
+    text-align: center;
+    padding: var(--space-10) 0 var(--space-8);
+}
+
+.habit-page .page-header::before {
+    content: '✨';
+    display: block;
+    font-size: 3.5rem;
+    margin-bottom: var(--space-3);
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 0.7;
+    }
+}
+
+/* ────────────────────────────────────────
+   PROGRESS HERO - Grand cercle de progression
+   ──────────────────────────────────────── */
+.today-progress {
+    margin-bottom: var(--space-10);
+}
+
+.progress-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--radius-3xl);
+    padding: var(--space-10);
+    box-shadow: var(--shadow-2xl);
+    border: 3px solid #10b981;
+    text-align: center;
+}
+
+.progress-card .section-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--neutral-900);
+    margin-bottom: var(--space-6);
+}
+
+.progress-display {
+    margin-bottom: var(--space-6);
+}
+
+.progress-count {
+    font-size: 4rem;
+    font-weight: var(--font-bold);
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.progress-total {
+    font-size: var(--text-xl);
+    color: var(--neutral-500);
+    font-weight: var(--font-medium);
+}
+
+.progress-bar.large {
+    height: 16px;
+    background: #d1fae5;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: 1px solid #10b981;
+    margin-bottom: var(--space-4);
+}
+
+.progress-bar.large .progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.progress-text {
+    font-size: var(--text-lg);
+    color: var(--neutral-700);
+    font-weight: var(--font-medium);
+}
+
+/* ────────────────────────────────────────
+   HABIT LIST - Checklist élégante
+   ──────────────────────────────────────── */
+.habits-list {
+    max-width: 700px;
+    margin: 0 auto var(--space-10);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: white;
+    border-radius: var(--radius-xl);
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet de fond au hover */
+.habit-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(6, 182, 212, 0.03) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.habit-item:hover::before {
+    opacity: 1;
+}
+
+.habit-item:hover {
+    transform: translateX(8px);
+    border-color: #10b981;
+    box-shadow: var(--shadow-lg);
+}
+
+/* État complété */
+.habit-item.completed {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border-color: #10b981;
+}
+
+.habit-item.completed::after {
+    content: '🎉';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 1.5rem;
+    animation: bounce-in 0.5s ease-out;
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+/* ────────────────────────────────────────
+   HABIT TOGGLE - Checkbox stylisé
+   ──────────────────────────────────────── */
+.habit-toggle {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--neutral-100);
+    border: 3px solid var(--neutral-300);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.habit-toggle:hover {
+    transform: scale(1.1);
+    border-color: #10b981;
+    background: #d1fae5;
+}
+
+.habit-toggle:active {
+    transform: scale(0.9);
+}
+
+.habit-item.completed .habit-toggle {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border-color: #059669;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.habit-icon {
+    font-size: 1.75rem;
+}
+
+.habit-check {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+}
+
+.habit-item:not(.completed) .habit-check {
+    opacity: 0.3;
+    color: var(--neutral-400);
+}
+
+/* ────────────────────────────────────────
+   HABIT LABEL
+   ──────────────────────────────────────── */
+.habit-label {
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--neutral-800);
+    flex: 1;
+    transition: color 0.3s ease;
+}
+
+.habit-item.completed .habit-label {
+    color: #059669;
+}
+
+/* ────────────────────────────────────────
+   STATS SECTION
+   ──────────────────────────────────────── */
+.stats-section {
+    max-width: 800px;
+    margin: 0 auto var(--space-12);
+}
+
+.stats-section .section-title {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-6);
+}
+
+.stat-card {
+    background: white;
+    padding: var(--space-6);
+    border-radius: var(--radius-2xl);
+    text-align: center;
+    border: 2px solid var(--neutral-100);
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #10b981;
+    box-shadow: var(--shadow-xl);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: var(--space-3);
+}
+
+.stat-value {
+    display: block;
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-2);
+}
+
+.stat-label {
+    font-size: var(--text-sm);
+    color: var(--neutral-600);
+    font-weight: var(--font-medium);
+}
+
+/* ────────────────────────────────────────
+   MOTIVATION BOX
+   ──────────────────────────────────────── */
+.motivation-box {
+    max-width: 600px;
+    margin: var(--space-10) auto;
+    padding: var(--space-8);
+    background: linear-gradient(135deg, white 0%, #ecfdf5 100%);
+    border-radius: var(--radius-2xl);
+    border: 3px solid #10b981;
+    text-align: center;
+    box-shadow: var(--shadow-2xl);
+}
+
+.motivation-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.motivation-text {
+    font-size: var(--text-xl);
+    color: var(--neutral-800);
+    font-weight: var(--font-medium);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+}
+
+.motivation-quote {
+    font-size: var(--text-base);
+    color: #059669;
+    font-style: italic;
+    font-weight: var(--font-semibold);
+}
+
+/* ────────────────────────────────────────
+   ANIMATIONS
+   ──────────────────────────────────────── */
+.habit-item {
+    animation: slideInRight 0.5s ease-out backwards;
+}
+
+.habit-item:nth-child(1) { animation-delay: 0.05s; }
+.habit-item:nth-child(2) { animation-delay: 0.1s; }
+.habit-item:nth-child(3) { animation-delay: 0.15s; }
+.habit-item:nth-child(4) { animation-delay: 0.2s; }
+.habit-item:nth-child(5) { animation-delay: 0.25s; }
+.habit-item:nth-child(6) { animation-delay: 0.3s; }
+.habit-item:nth-child(7) { animation-delay: 0.35s; }
+.habit-item:nth-child(8) { animation-delay: 0.4s; }
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────── */
+@media (max-width: 767px) {
+    .habit-item {
+        grid-template-columns: auto 1fr;
+        gap: var(--space-3);
+    }
+    
+    .habit-toggle {
+        grid-row: 1 / 3;
+        grid-column: 3;
+    }
+    
+    .progress-circle-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .progress-number {
+        font-size: 3rem;
+    }
+}

@@ -1,0 +1,424 @@
+/**
+ * ═══════════════════════════════════════════════════════════
+ * PAGE DHIKR - Design Inspiration Mandala
+ * Ambiance : Méditative, concentrique, rythmée
+ * Couleurs : Purple + Teal + Gold
+ * ═══════════════════════════════════════════════════════════
+ */
+
+.dhikr-page {
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #faf5ff 0%, #f8fafc 100%);
+    min-height: calc(100vh - 73px);
+    padding: var(--space-6) 0;
+}
+
+.dhikr-page .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+}
+
+/* ────────────────────────────────────────
+   HEADER AVEC EFFET ARABESQUE
+   ──────────────────────────────────────── */
+.dhikr-page .page-header {
+    text-align: center;
+    padding: var(--space-12) 0 var(--space-10);
+    position: relative;
+}
+
+.dhikr-page .page-header::before,
+.dhikr-page .page-header::after {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    font-size: 1.5rem;
+    color: var(--primary-300);
+    opacity: 0.3;
+    animation: float-rotate 6s ease-in-out infinite;
+}
+
+.dhikr-page .page-header::before {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.dhikr-page .page-header::after {
+    right: 20%;
+    animation-delay: 3s;
+}
+
+@keyframes float-rotate {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}
+
+/* ────────────────────────────────────────
+   GRID DHIKR
+   ──────────────────────────────────────── */
+.dhikr-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-12);
+}
+
+@media (min-width: 768px) {
+    .dhikr-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1280px) {
+    .dhikr-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ────────────────────────────────────────
+   DHIKR CARD - Design mandala
+   ──────────────────────────────────────── */
+.dhikr-card {
+    background: white;
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet mandala en arrière-plan */
+.dhikr-card::before {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    opacity: 0.02;
+    color: var(--primary-500);
+    pointer-events: none;
+    transition: all 0.6s ease;
+}
+
+.dhikr-card:hover::before {
+    opacity: 0.05;
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.2);
+}
+
+.dhikr-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--primary-200);
+    box-shadow: 
+        0 25px 50px rgba(99, 102, 241, 0.15),
+        0 0 0 1px var(--primary-100);
+}
+
+/* Animation pulse sur incrémentation */
+.dhikr-card.pulse {
+    animation: pulse-card 0.3s ease-out;
+}
+
+@keyframes pulse-card {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: var(--shadow-lg);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 30px 60px rgba(99, 102, 241, 0.25);
+    }
+}
+
+/* ────────────────────────────────────────
+   HEADER DHIKR
+   ──────────────────────────────────────── */
+.dhikr-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 2px dashed var(--neutral-200);
+}
+
+.dhikr-name {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--primary-700);
+    margin-bottom: var(--space-3);
+}
+
+.dhikr-arabic {
+    font-family: var(--font-arabic);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold);
+    color: var(--primary-600);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-3);
+    background: linear-gradient(135deg, var(--primary-600) 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.dhikr-translation {
+    font-size: var(--text-sm);
+    color: var(--neutral-600);
+    font-style: italic;
+    margin: 0;
+}
+
+/* ────────────────────────────────────────
+   COMPTEUR - Design concentrique
+   ──────────────────────────────────────── */
+.dhikr-counter {
+    margin-bottom: var(--space-6);
+}
+
+.counter-display {
+    text-align: center;
+    padding: var(--space-8) 0;
+    position: relative;
+}
+
+/* Cercles décoratifs */
+.counter-display::before,
+.counter-display::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px dashed var(--primary-200);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.counter-display::before {
+    width: 140px;
+    height: 140px;
+}
+
+.counter-display::after {
+    width: 180px;
+    height: 180px;
+}
+
+.counter-value {
+    display: inline-block;
+    font-size: 4.5rem;
+    font-weight: var(--font-bold);
+    color: var(--primary-600);
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.counter-goal {
+    font-size: var(--text-2xl);
+    color: var(--neutral-400);
+    font-weight: var(--font-semibold);
+}
+
+/* Progress bar avec gradient */
+.dhikr-counter .progress-bar {
+    height: 12px;
+    background: var(--neutral-100);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.dhikr-counter .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7 0%, var(--primary-500) 50%, #0d9488 100%);
+    background-size: 200% 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* ────────────────────────────────────────
+   ACTIONS - Boutons circulaires
+   ──────────────────────────────────────── */
+.dhikr-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+}
+
+.dhikr-actions .btn-increment {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    box-shadow: 
+        0 10px 30px rgba(99, 102, 241, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dhikr-actions .btn-increment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.dhikr-actions .btn-increment:hover::before {
+    opacity: 1;
+}
+
+.dhikr-actions .btn-increment:active {
+    transform: scale(0.9);
+}
+
+.dhikr-actions .btn-sm {
+    min-width: 70px;
+    border-radius: var(--radius-full);
+}
+
+/* ────────────────────────────────────────
+   GOAL ACHIEVED - Badge succès
+   ──────────────────────────────────────── */
+.goal-achieved {
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+    border-radius: var(--radius-full);
+    text-align: center;
+    font-weight: var(--font-semibold);
+    color: #065f46;
+    animation: celebrate 0.6s ease-out;
+}
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.05) rotate(-2deg);
+    }
+    75% {
+        transform: scale(1.05) rotate(2deg);
+    }
+}
+
+/* ────────────────────────────────────────
+   STATS
+   ──────────────────────────────────────── */
+.dhikr-stats {
+    max-width: 400px;
+    margin: var(--space-8) auto var(--space-12);
+}
+
+.dhikr-stats .stat-card {
+    background: linear-gradient(135deg, white 0%, #faf5ff 100%);
+    padding: var(--space-8);
+    border-radius: var(--radius-2xl);
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--primary-100);
+}
+
+.dhikr-stats .stat-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: var(--space-4);
+}
+
+.dhikr-stats .stat-value {
+    display: block;
+    font-size: 4rem;
+    font-weight: var(--font-bold);
+    background: linear-gradient(135deg, var(--primary-600) 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-2);
+}
+
+.dhikr-stats .stat-label {
+    font-size: var(--text-base);
+    color: var(--neutral-600);
+    font-weight: var(--font-medium);
+}
+
+/* Section title global */
+.section-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--neutral-900);
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+/* ────────────────────────────────────────
+   ANIMATIONS D'ENTRÉE
+   ──────────────────────────────────────── */
+.dhikr-card {
+    animation: fadeInScale 0.6s ease-out backwards;
+}
+
+.dhikr-card:nth-child(1) { animation-delay: 0.05s; }
+.dhikr-card:nth-child(2) { animation-delay: 0.1s; }
+.dhikr-card:nth-child(3) { animation-delay: 0.15s; }
+.dhikr-card:nth-child(4) { animation-delay: 0.2s; }
+.dhikr-card:nth-child(5) { animation-delay: 0.25s; }
+.dhikr-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ────────────────────────────────────────
+   RESPONSIVE
+   ──────────────────────────────────────── */
+@media (max-width: 767px) {
+    .dhikr-arabic {
+        font-size: var(--text-2xl);
+    }
+    
+    .counter-value {
+        font-size: 3.5rem;
+    }
+    
+    .dhikr-actions .btn-increment {
+        width: 80px;
+        height: 80px;
+        font-size: var(--text-xl);
+    }
+}

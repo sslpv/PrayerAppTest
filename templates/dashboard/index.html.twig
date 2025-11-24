@@ -1,0 +1,312 @@
+{% extends 'base.html.twig' %} {% block title %}Tableau de bord - PrayerApp{%
+endblock %} {% block body %}
+<div class="dashboard">
+    <div class="container">
+        {# En-tête du dashboard #}
+        <div class="dashboard-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">🌙</span>
+                Assalamu Alaykum, {{ app.user.firstName }} !
+            </h1>
+            <p class="page-subtitle">
+                {{ 'now'|date('l d F Y', 'Europe/Paris') }}
+            </p>
+        </div>
+
+        {# Événements d'aujourd'hui #} {% if todayEvents|length > 0 %}
+        <div class="today-events">
+            {% for event in todayEvents %}
+            <div class="event-banner">
+                <span class="event-icon" aria-hidden="true">🌟</span>
+                <strong>{{ event.title }}</strong> - {{ event.description }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="dashboard-grid">
+            {# Carte Prières du jour #}
+            <div class="card card-prayers">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">🕌</span>
+                        Prières d'aujourd'hui
+                    </h2>
+                    <a href="{{ path('app_prayer') }}" class="card-link"
+                        >Voir détails</a
+                    >
+                </div>
+                <div class="card-body">
+                    <div class="prayer-progress">
+                        <div
+                            class="progress-circle"
+                            data-percentage="{{
+                                todayPrayer.completionPercentage
+                            }}"
+                            role="img"
+                            aria-label="Progression des prières : {{
+                                todayPrayer.completedCount
+                            }} sur 5"
+                        >
+                            <span class="progress-value"
+                                >{{ todayPrayer.completedCount }}/5</span
+                            >
+                        </div>
+                    </div>
+
+                    <ul class="prayer-list">
+                        <li
+                            class="prayer-item {% if todayPrayer.fajrDone %}completed{% endif %}"
+                        >
+                            <span class="prayer-icon"
+                                >{% if todayPrayer.fajrDone %}✓{% else %}○{%
+                                endif %}</span
+                            >
+                            <span class="prayer-name">Fajr</span>
+                        </li>
+                        <li
+                            class="prayer-item {% if todayPrayer.dhuhrDone %}completed{% endif %}"
+                        >
+                            <span class="prayer-icon"
+                                >{% if todayPrayer.dhuhrDone %}✓{% else %}○{%
+                                endif %}</span
+                            >
+                            <span class="prayer-name">Dhuhr</span>
+                        </li>
+                        <li
+                            class="prayer-item {% if todayPrayer.asrDone %}completed{% endif %}"
+                        >
+                            <span class="prayer-icon"
+                                >{% if todayPrayer.asrDone %}✓{% else %}○{%
+                                endif %}</span
+                            >
+                            <span class="prayer-name">Asr</span>
+                        </li>
+                        <li
+                            class="prayer-item {% if todayPrayer.maghribDone %}completed{% endif %}"
+                        >
+                            <span class="prayer-icon"
+                                >{% if todayPrayer.maghribDone %}✓{% else %}○{%
+                                endif %}</span
+                            >
+                            <span class="prayer-name">Maghrib</span>
+                        </li>
+                        <li
+                            class="prayer-item {% if todayPrayer.ishaDone %}completed{% endif %}"
+                        >
+                            <span class="prayer-icon"
+                                >{% if todayPrayer.ishaDone %}✓{% else %}○{%
+                                endif %}</span
+                            >
+                            <span class="prayer-name">Isha</span>
+                        </li>
+                    </ul>
+
+                    <div class="card-stat">
+                        <strong
+                            >{{ prayerStats.percentage|number_format(1)
+                            }}%</strong
+                        >
+                        accomplies ce mois
+                    </div>
+                </div>
+            </div>
+
+            {# Carte Prières ratées #}
+            <div class="card card-missed">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">🔄</span>
+                        Prières à rattraper
+                    </h2>
+                    <a href="{{ path('app_missed_prayer') }}" class="card-link"
+                        >Gérer</a
+                    >
+                </div>
+                <div class="card-body">
+                    <div class="total-missed">
+                        <span class="big-number">{{ totalMissed }}</span>
+                        <span class="big-label">au total</span>
+                    </div>
+
+                    <ul class="missed-list">
+                        {% for missed in missedPrayers %}
+                        <li class="missed-item">
+                            <span class="missed-name">{{
+                                missed.displayName
+                            }}</span>
+                            <span class="missed-count">{{ missed.count }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            {# Carte Lecture du Coran #}
+            <div class="card card-quran">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">📖</span>
+                        Lecture du Coran
+                    </h2>
+                    <a href="{{ path('app_quran') }}" class="card-link"
+                        >Lire plus</a
+                    >
+                </div>
+                <div class="card-body">
+                    {% if currentQuranPosition %}
+                    <div class="quran-position">
+                        <p class="position-label">Position actuelle</p>
+                        <p class="position-value">
+                            Page
+                            <strong>{{
+                                currentQuranPosition.currentPage
+                            }}</strong>
+                            / 604
+                        </p>
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                style="width: {{
+                                    currentQuranPosition.totalProgressPercentage
+                                }}%"
+                                role="progressbar"
+                                aria-valuenow="{{
+                                    currentQuranPosition.totalProgressPercentage
+                                }}"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                            ></div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-stat">
+                        <strong>{{ totalPagesRead }}</strong> pages lues ce mois
+                    </div>
+                </div>
+            </div>
+
+            {# Carte Habitudes #}
+            <div class="card card-habits">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">⭐</span>
+                        Bonnes habitudes
+                    </h2>
+                    <a href="{{ path('app_habit') }}" class="card-link"
+                        >Détails</a
+                    >
+                </div>
+                <div class="card-body">
+                    <div class="habits-today">
+                        <span class="habits-count"
+                            >{{ todayHabit.completedCount }}/8</span
+                        >
+                        <span class="habits-label">accomplies aujourd'hui</span>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div
+                            class="progress-fill"
+                            style="width: {{
+                                todayHabit.completionPercentage
+                            }}%"
+                            role="progressbar"
+                            aria-valuenow="{{
+                                todayHabit.completionPercentage
+                            }}"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                        ></div>
+                    </div>
+
+                    <div class="card-stat">
+                        <strong
+                            >{{ habitStats.percentage|number_format(1)
+                            }}%</strong
+                        >
+                        de réussite ce mois
+                    </div>
+                </div>
+            </div>
+
+            {# Carte Événements à venir #}
+            <div class="card card-events">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">📅</span>
+                        Événements à venir
+                    </h2>
+                    <a href="{{ path('app_calendar') }}" class="card-link"
+                        >Agenda</a
+                    >
+                </div>
+                <div class="card-body">
+                    {% if upcomingEvents|length > 0 %}
+                    <ul class="events-list">
+                        {% for event in upcomingEvents|slice(0, 5) %}
+                        <li class="event-item">
+                            <div class="event-date">
+                                <span
+                                    class="event-day"
+                                    >{{ event.eventDate|date('d') }}</span
+                                >
+                                <span
+                                    class="event-month"
+                                    >{{ event.eventDate|date('M') }}</span
+                                >
+                            </div>
+                            <div class="event-info">
+                                <strong class="event-title">{{
+                                    event.title
+                                }}</strong>
+                                {% if event.daysUntil > 0 %}
+                                <small class="event-countdown"
+                                    >Dans {{ event.daysUntil }} jour{% if
+                                    event.daysUntil > 1 %}s{% endif %}</small
+                                >
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="empty-state">Aucun événement à venir</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            {# Carte Statistiques récentes #}
+            <div class="card card-stats">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <span aria-hidden="true">📊</span>
+                        Vos statistiques (30 jours)
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value">{{
+                                prayerStats.completed
+                            }}</span>
+                            <span class="stat-label">Prières accomplies</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">{{ totalPagesRead }}</span>
+                            <span class="stat-label">Pages du Coran</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">{{
+                                habitStats.completed
+                            }}</span>
+                            <span class="stat-label">Bonnes actions</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

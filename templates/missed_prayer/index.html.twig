@@ -1,0 +1,237 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prières à rattraper - PrayerApp{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-missed-prayer.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="missed-prayer-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">🔄</span>
+                Rattrapage (Qada)
+            </h1>
+            <p class="page-subtitle">Gérez vos prières à rattraper</p>
+        </div>
+
+        {# Résumé total #}
+        <div class="total-section">
+            <div class="total-card">
+                <span class="total-label">Total à rattraper</span>
+                <span class="total-value" id="totalMissed">{{ totalMissed }}</span>
+                <p class="total-message">
+                    {% if totalMissed == 0 %}
+                        Alhamdulillah ! Aucune prière à rattraper
+                    {% else %}
+                        Courage ! Chaque prière rattrapée est une victoire
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        {# Compteurs par prière #}
+        <div class="missed-prayers-grid">
+            {% set prayerInfo = [
+                {name: 'fajr', label: 'Fajr', icon: '🌅'},
+                {name: 'dhuhr', label: 'Dhuhr', icon: '☀️'},
+                {name: 'asr', label: 'Asr', icon: '🌤️'},
+                {name: 'maghrib', label: 'Maghrib', icon: '🌆'},
+                {name: 'isha', label: 'Isha', icon: '🌙'}
+            ] %}
+
+            {% for info in prayerInfo %}
+                {% set missed = null %}
+                {% for mp in missedPrayers %}
+                    {% if mp.prayerName == info.name %}
+                        {% set missed = mp %}
+                    {% endif %}
+                {% endfor %}
+
+                <div class="missed-card" data-prayer="{{ info.name }}">
+                    <div class="missed-header">
+                        <span class="missed-icon" aria-hidden="true">{{ info.icon }}</span>
+                        <h2 class="missed-title">{{ info.label }}</h2>
+                    </div>
+                    
+                    <div class="missed-counter">
+                        <span class="counter-value" id="count-{{ info.name }}">
+                            {{ missed ? missed.count : 0 }}
+                        </span>
+                        <span class="counter-label">à rattraper</span>
+                    </div>
+
+                    <div class="missed-actions">
+                        <button class="btn btn-danger btn-sm" 
+                                onclick="addMissed('{{ info.name }}', 1)"
+                                aria-label="Ajouter une prière {{ info.label }} ratée">
+                            <span aria-hidden="true">+</span> Ajouter
+                        </button>
+                        <button class="btn btn-success btn-sm" 
+                                onclick="completeMissed('{{ info.name }}', 1)"
+                                aria-label="Marquer une prière {{ info.label }} comme rattrapée"
+                                {% if not missed or missed.count == 0 %}disabled{% endif %}>
+                            <span aria-hidden="true">-</span> Rattrapée
+                        </button>
+                    </div>
+
+                    <div class="missed-bulk-actions">
+                        <button class="btn btn-link btn-sm" 
+                                onclick="showBulkModal('{{ info.name }}', 'add')">
+                            Ajouter en masse
+                        </button>
+                        <button class="btn btn-link btn-sm" 
+                                onclick="showBulkModal('{{ info.name }}', 'complete')">
+                            Rattraper en masse
+                        </button>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {# Encouragement #}
+        <div class="encouragement-section">
+            <div class="encouragement-card">
+                <h3 class="encouragement-title">💚 Rappel spirituel</h3>
+                <p class="encouragement-text">
+                    « Les actes ne valent que par les intentions. » 
+                    (Hadith Sahih al-Bukhari)
+                </p>
+                <p class="encouragement-text">
+                    Prenez le temps de rattraper vos prières manquées. 
+                    Commencez progressivement, Allah facilite à celui qui persévère.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Modal pour ajout/rattrapage en masse #}
+<div class="modal" id="bulkModal" role="dialog" aria-labelledby="bulkModalTitle" aria-hidden="true">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 class="modal-title" id="bulkModalTitle"></h2>
+            <button class="modal-close" onclick="closeBulkModal()" aria-label="Fermer">
+                <span aria-hidden="true">×</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <label for="bulkAmount" class="form-label">Nombre de prières :</label>
+            <input type="number" 
+                   id="bulkAmount" 
+                   class="form-input" 
+                   min="1" 
+                   max="1000" 
+                   value="10"
+                   aria-describedby="bulkAmountHelp">
+            <small id="bulkAmountHelp" class="form-help">Entrez un nombre entre 1 et 1000</small>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeBulkModal()">Annuler</button>
+            <button class="btn btn-primary" id="bulkConfirmBtn">Confirmer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentBulkPrayer = null;
+let currentBulkAction = null;
+
+async function addMissed(prayerName, amount = 1) {
+    try {
+        const response = await fetch(`/missed-prayer/add/${prayerName}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: `amount=${amount}`
+        });
+        
+        const data = await response.json();
+        if (data.success) {
+            updateCount(prayerName, data.newCount);
+            updateTotal(data.totalMissed);
+        }
+    } catch (error) {
+        console.error('Erreur:', error);
+    }
+}
+
+async function completeMissed(prayerName, amount = 1) {
+    try {
+        const response = await fetch(`/missed-prayer/complete/${prayerName}`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: `amount=${amount}`
+        });
+        
+        const data = await response.json();
+        if (data.success) {
+            updateCount(prayerName, data.newCount);
+            updateTotal(data.totalMissed);
+            
+            // Désactiver le bouton si le compte atteint 0
+            const card = document.querySelector(`[data-prayer="${prayerName}"]`);
+            const completeBtn = card.querySelector('.btn-success');
+            if (data.newCount === 0) {
+                completeBtn.disabled = true;
+            }
+        }
+    } catch (error) {
+        console.error('Erreur:', error);
+    }
+}
+
+function updateCount(prayerName, newCount) {
+    document.getElementById(`count-${prayerName}`).textContent = newCount;
+}
+
+function updateTotal(newTotal) {
+    document.getElementById('totalMissed').textContent = newTotal;
+}
+
+function showBulkModal(prayerName, action) {
+    currentBulkPrayer = prayerName;
+    currentBulkAction = action;
+    
+    const modal = document.getElementById('bulkModal');
+    const title = document.getElementById('bulkModalTitle');
+    title.textContent = action === 'add' ? 'Ajouter en masse' : 'Rattraper en masse';
+    
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.getElementById('bulkAmount').focus();
+}
+
+function closeBulkModal() {
+    const modal = document.getElementById('bulkModal');
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+}
+
+document.getElementById('bulkConfirmBtn').addEventListener('click', async function() {
+    const amount = parseInt(document.getElementById('bulkAmount').value);
+    
+    if (amount < 1 || amount > 1000) {
+        alert('Veuillez entrer un nombre valide entre 1 et 1000');
+        return;
+    }
+    
+    if (currentBulkAction === 'add') {
+        await addMissed(currentBulkPrayer, amount);
+    } else {
+        await completeMissed(currentBulkPrayer, amount);
+    }
+    
+    closeBulkModal();
+});
+
+// Fermer le modal en cliquant en dehors
+document.getElementById('bulkModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeBulkModal();
+    }
+});
+</script>
+{% endblock %}

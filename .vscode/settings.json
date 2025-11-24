@@ -1,0 +1,15 @@
+{
+    "css.validate": true,
+    "files.associations": {
+        "*.twig": "twig"
+    },
+    "emmet.includeLanguages": {
+        "twig": "html"
+    },
+    "[twig]": {
+        "editor.quickSuggestions": {
+            "strings": true
+        }
+    },
+    "css.lint.validProperties": ["composes"]
+}

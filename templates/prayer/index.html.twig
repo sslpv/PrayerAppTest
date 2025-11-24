@@ -1,0 +1,196 @@
+{% extends 'base.html.twig' %} {% block title %}Suivi des Prières - PrayerApp{%
+endblock %} {% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-prayer.css') }}">
+{% endblock %} {% block body %}
+<div class="prayer-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">🕌</span>
+                Suivi des Prières
+            </h1>
+            <p class="page-subtitle">Marquez vos prières quotidiennes</p>
+        </div>
+
+        {# Prières d'aujourd'hui #}
+        <div class="today-prayers-section">
+            <h2 class="section-title">
+                Aujourd'hui - {{ 'now'|date('d/m/Y') }}
+            </h2>
+
+            <div class="prayers-grid" id="prayersGrid">
+                {% set prayers = [ {name: 'fajr', label: 'Fajr', icon: '🌅',
+                done: todayPrayer.fajrDone, time: 'Aube'}, {name: 'dhuhr',
+                label: 'Dhuhr', icon: '☀️', done: todayPrayer.dhuhrDone, time:
+                'Midi'}, {name: 'asr', label: 'Asr', icon: '🌤️', done:
+                todayPrayer.asrDone, time: 'Après-midi'}, {name: 'maghrib',
+                label: 'Maghrib', icon: '🌆', done: todayPrayer.maghribDone,
+                time: 'Coucher du soleil'}, {name: 'isha', label: 'Isha', icon:
+                '🌙', done: todayPrayer.ishaDone, time: 'Nuit'} ] %} {% for
+                prayer in prayers %}
+                <div
+                    class="prayer-card {% if prayer.done %}completed{% endif %}"
+                    data-prayer="{{ prayer.name }}"
+                >
+                    <button
+                        class="prayer-toggle"
+                        data-prayer="{{ prayer.name }}"
+                        aria-pressed="{{ prayer.done ? 'true' : 'false' }}"
+                        aria-label="Marquer {{
+                            prayer.label
+                        }} comme {% if prayer.done %}non {% endif %}accomplie"
+                    >
+                        <span class="prayer-icon" aria-hidden="true">{{
+                            prayer.icon
+                        }}</span>
+                        <span class="prayer-check" aria-hidden="true">
+                            {% if prayer.done %}✓{% endif %}
+                        </span>
+                    </button>
+                    <h3 class="prayer-label">{{ prayer.label }}</h3>
+                    <p class="prayer-time">{{ prayer.time }}</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="today-summary">
+                <p class="summary-text">
+                    <strong id="completedCount">{{
+                        todayPrayer.completedCount
+                    }}</strong>
+                    prière(s) sur 5 accomplies (<span
+                        id="completionPercentage"
+                        >{{ todayPrayer.completionPercentage|number_format(0) }}</span
+                    >%)
+                </p>
+            </div>
+        </div>
+
+        {# Statistiques #}
+        <div class="stats-section">
+            <h2 class="section-title">Statistiques (30 derniers jours)</h2>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">✓</span>
+                    <span class="stat-value">{{ stats.completed }}</span>
+                    <span class="stat-label">Prières accomplies</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">📊</span>
+                    <span class="stat-value"
+                        >{{ stats.percentage|number_format(1) }}%</span
+                    >
+                    <span class="stat-label">Taux de réussite</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon" aria-hidden="true">🎯</span>
+                    <span class="stat-value">{{ stats.total }}</span>
+                    <span class="stat-label">Total possible</span>
+                </div>
+            </div>
+        </div>
+
+        {# Historique récent #}
+        <div class="history-section">
+            <h2 class="section-title">Historique récent</h2>
+            <div class="history-list">
+                {% for prayerDay in recentPrayers %}
+                <div class="history-item">
+                    <div class="history-date">
+                        <span
+                            class="date-day"
+                            >{{ prayerDay.date|date('d') }}</span
+                        >
+                        <span
+                            class="date-month"
+                            >{{ prayerDay.date|date('M') }}</span
+                        >
+                    </div>
+                    <div class="history-prayers">
+                        <span
+                            class="{% if prayerDay.fajrDone %}done{% endif %}"
+                            title="Fajr"
+                            >🌅</span
+                        >
+                        <span
+                            class="{% if prayerDay.dhuhrDone %}done{% endif %}"
+                            title="Dhuhr"
+                            >☀️</span
+                        >
+                        <span
+                            class="{% if prayerDay.asrDone %}done{% endif %}"
+                            title="Asr"
+                            >🌤️</span
+                        >
+                        <span
+                            class="{% if prayerDay.maghribDone %}done{% endif %}"
+                            title="Maghrib"
+                            >🌆</span
+                        >
+                        <span
+                            class="{% if prayerDay.ishaDone %}done{% endif %}"
+                            title="Isha"
+                            >🌙</span
+                        >
+                    </div>
+                    <div class="history-score">
+                        {{ prayerDay.completedCount }}/5
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Script inline pour la fonctionnalité de toggle des prières
+    document.addEventListener("DOMContentLoaded", function () {
+        const prayerToggles = document.querySelectorAll(".prayer-toggle");
+
+        prayerToggles.forEach((toggle) => {
+            toggle.addEventListener("click", async function () {
+                const prayerName = this.dataset.prayer;
+                const card = this.closest(".prayer-card");
+
+                try {
+                    const response = await fetch(
+                        `/prayer/toggle/${prayerName}`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Toggle la classe completed
+                        card.classList.toggle("completed");
+
+                        // Mettre à jour l'icône de check
+                        const checkIcon = this.querySelector(".prayer-check");
+                        checkIcon.textContent = data.newState ? "✓" : "";
+
+                        // Mettre à jour aria-pressed
+                        this.setAttribute("aria-pressed", data.newState);
+
+                        // Mettre à jour les statistiques
+                        document.getElementById("completedCount").textContent =
+                            data.completedCount;
+                        document.getElementById(
+                            "completionPercentage"
+                        ).textContent = Math.round(data.percentage);
+                    }
+                } catch (error) {
+                    console.error("Erreur:", error);
+                    alert("Une erreur s'est produite. Veuillez réessayer.");
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

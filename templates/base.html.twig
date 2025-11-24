@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Application de suivi des prières et pratiques islamiques"
+        />
+        <title>{% block title %}PrayerApp{% endblock %}</title>
+
+        {# Favicon #}
+        <link
+            rel="icon"
+            href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>🕌</text></svg>"
+        />
+
+        {% block stylesheets %}
+        {# Design System v2.0 - Refonte complète #}
+        <link rel="stylesheet" href="{{ asset('css/design-system.css') }}" />
+        <link rel="stylesheet" href="{{ asset('css/app-components.css') }}" />
+        <link rel="stylesheet" href="{{ asset('css/icons.css') }}" />
+        {% endblock %}
+    </head>
+    <body>
+        {% if app.user %} {# Navigation pour utilisateurs connectés #}
+        <header class="main-header" role="banner">
+            <div class="container">
+                <nav
+                    class="main-nav"
+                    role="navigation"
+                    aria-label="Navigation principale"
+                >
+                    <div class="nav-brand">
+                        <a
+                            href="{{ path('app_dashboard') }}"
+                            class="brand-link"
+                            aria-label="Retour à l'accueil"
+                        >
+                            <span class="brand-icon" aria-hidden="true"
+                                >🕌</span
+                            >
+                            <span class="brand-text">PrayerApp</span>
+                        </a>
+                        
+                        {# Language Switcher #}
+                        <div class="language-switcher">
+                            <button class="lang-btn {% if app.session.get('_locale', 'fr') == 'fr' %}active{% endif %}"
+                                    onclick="changeLanguage('fr')"
+                                    title="Français">
+                                🇫🇷
+                            </button>
+                            <button class="lang-btn {% if app.session.get('_locale', 'fr') == 'tr' %}active{% endif %}"
+                                    onclick="changeLanguage('tr')"
+                                    title="Türkçe">
+                                🇹🇷
+                            </button>
+                        </div>
+                    </div>
+
+                    <button
+                        class="mobile-menu-toggle"
+                        aria-label="Ouvrir le menu"
+                        aria-expanded="false"
+                        id="mobileMenuToggle"
+                    >
+                        <span class="hamburger"></span>
+                    </button>
+
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_dashboard') }}"
+                                class="nav-link {% if app.request.get('_route') == 'app_dashboard' %}active{% endif %}"
+                                aria-current="{% if app.request.get('_route') == 'app_dashboard' %}page{% endif %}"
+                            >
+                                <span aria-hidden="true">🏠</span> {{ 'nav.home'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_prayer') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_prayer' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">🕌</span> {{ 'nav.prayers'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_missed_prayer') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_missed_prayer' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">🔄</span> {{ 'nav.missed'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_quran') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_quran' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">📖</span> {{ 'nav.quran'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_dhikr') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_dhikr' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">📿</span> {{ 'nav.dhikr'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_habit') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_habit' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">⭐</span> {{ 'nav.habits'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                href="{{ path('app_calendar') }}"
+                                class="nav-link {% if app.request.get('_route') starts with 'app_calendar' %}active{% endif %}"
+                            >
+                                <span aria-hidden="true">📅</span> {{ 'nav.calendar'|trans }}
+                            </a>
+                        </li>
+                        <li class="nav-item nav-user">
+                            <span class="user-greeting">
+                                <span aria-hidden="true">👤</span>
+                                {{ app.user.firstName }}
+                            </span>
+                            <a
+                                href="{{ path('app_logout') }}"
+                                class="btn btn-logout"
+                            >
+                                {{ 'nav.logout'|trans }}
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        {% endif %}
+
+        <main id="main-content" role="main" tabindex="-1">
+            {# Messages flash #} {% for type, messages in app.flashes %}
+            <div class="flash-messages container">
+                {% for message in messages %}
+                <div class="alert alert-{{ type }}" role="alert">
+                    <span class="alert-icon" aria-hidden="true">
+                        {% if type == 'success' %}✓{% elseif type == 'error'
+                        %}✗{% elseif type == 'warning' %}⚠{% else %}ℹ{% endif %}
+                    </span>
+                    <span class="alert-message">{{ message }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %} {% block body %}{% endblock %}
+        </main>
+
+        {% if app.user %}
+        <footer class="main-footer" role="contentinfo">
+            <div class="container">
+                <p class="footer-text">
+                    {{ 'footer.copyright'|trans({'{{year}}': 'now'|date('Y')}) }}
+                </p>
+                <p class="footer-subtext">
+                    {{ 'footer.message'|trans }}
+                </p>
+            </div>
+        </footer>
+        {% endif %} {% block javascripts %}
+        <script src="{{ asset('js/app.js') }}" defer></script>
+        <script>
+            function changeLanguage(locale) {
+                fetch('/change-locale/' + locale, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                }).then(() => {
+                    window.location.reload();
+                });
+            }
+        </script>
+        {% endblock %}
+    </body>
+</html>

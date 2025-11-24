@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %} {% block title %}Calendrier Islamique - PrayerApp{%
+endblock %} {% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/page-calendar.css') }}">
+{% endblock %} {% block body %}
+<div class="calendar-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">
+                <span aria-hidden="true">📅</span>
+                Agenda Islamique
+            </h1>
+            <p class="page-subtitle">
+                Dates importantes et événements religieux
+            </p>
+        </div>
+
+        {# Événements d'aujourd'hui #} {% if todayEvents|length > 0 %}
+        <div class="today-events-section">
+            <h2 class="section-title">Aujourd'hui</h2>
+            {% for event in todayEvents %}
+            <div class="event-highlight">
+                <span class="event-icon" aria-hidden="true">🌟</span>
+                <div class="event-content">
+                    <h3 class="event-title">{{ event.title }}</h3>
+                    <p class="event-description">{{ event.description }}</p>
+                    {% if event.hijriDate %}
+                    <p class="event-hijri">{{ event.hijriDate }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %} {# Événements à venir #}
+        <div class="upcoming-events-section">
+            <h2 class="section-title">Événements à venir</h2>
+            {% if upcomingEvents|length > 0 %}
+            <div class="events-list">
+                {% for event in upcomingEvents %}
+                <div class="event-card">
+                    <div class="event-date-badge">
+                        <span
+                            class="date-day"
+                            >{{ event.eventDate|date('d') }}</span
+                        >
+                        <span
+                            class="date-month"
+                            >{{ event.eventDate|date('M') }}</span
+                        >
+                        <span
+                            class="date-year"
+                            >{{ event.eventDate|date('Y') }}</span
+                        >
+                    </div>
+                    <div class="event-info">
+                        <h3 class="event-title">{{ event.title }}</h3>
+                        <p class="event-description">{{ event.description }}</p>
+                        {% if event.hijriDate %}
+                        <p class="event-hijri">
+                            <span aria-hidden="true">🌙</span>
+                            {{ event.hijriDate }}
+                        </p>
+                        {% endif %}
+                        <p class="event-countdown">
+                            {% set days = event.daysUntil %} {% if days == 0 %}
+                            Aujourd'hui {% elseif days == 1 %} Demain {% else %}
+                            Dans {{ days }} jours {% endif %}
+                        </p>
+                    </div>
+                    <span class="event-type-badge badge-{{ event.eventType }}">
+                        {% if event.eventType == 'ramadan' %}Ramadan {% elseif
+                        event.eventType == 'eid' %}Aïd {% elseif event.eventType
+                        == 'friday' %}Jumua {% else %}Spécial {% endif %}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">Aucun événement à venir pour le moment</p>
+            <a
+                href="{{ path('app_calendar_initialize') }}"
+                class="btn btn-primary"
+            >
+                Initialiser les événements
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
